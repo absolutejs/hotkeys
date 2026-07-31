@@ -19,7 +19,8 @@
 			"default": "./dist/vue.js",
 			"import": "./dist/vue.js",
 			"types": "./dist/vue.d.ts"
-		}
+		},
+		"./package.json": "./package.json"
 	},
 	"files": [
 		"dist",
@@ -52,12 +53,12 @@
 		"url": "git+https://github.com/absolutejs/hotkeys.git"
 	},
 	"scripts": {
-		"build": "rm -rf dist && bun build src/index.ts src/vue.ts --outdir dist --root ./src --target=browser --external vue && tsc --emitDeclarationOnly --project tsconfig.json",
+		"build": "rm -rf dist && bun build src/index.ts src/vue.ts --outdir dist --root ./src --target=browser --format=esm --splitting --external vue && tsc --emitDeclarationOnly --project tsconfig.json",
 		"release": "bun run build && bun publish",
 		"test": "bun test",
 		"typecheck": "tsc --noEmit"
 	},
 	"type": "module",
 	"types": "./dist/index.d.ts",
-	"version": "0.1.0"
+	"version": "0.1.1"
 }
