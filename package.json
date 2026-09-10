@@ -5,6 +5,7 @@
 	},
 	"description": "Framework-agnostic keyboard shortcuts: chords, sequences, scopes and a self-describing binding registry.",
 	"devDependencies": {
+		"@absolutejs/changelog": "^0.1.2",
 		"@types/bun": "latest",
 		"typescript": "5.8.3",
 		"vue": "3.5.13"
@@ -23,9 +24,11 @@
 		"./package.json": "./package.json"
 	},
 	"files": [
-		"dist",
+		"CHANGELOG.md",
+		"LICENSE",
 		"README.md",
-		"LICENSE"
+		"changelog.json",
+		"dist"
 	],
 	"homepage": "https://github.com/absolutejs/hotkeys",
 	"keywords": [
@@ -56,7 +59,8 @@
 		"build": "rm -rf dist && bun build src/index.ts src/vue.ts --outdir dist --root ./src --target=browser --format=esm --splitting --external vue && tsc --emitDeclarationOnly --project tsconfig.json",
 		"release": "bun run build && bun publish",
 		"test": "bun test",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"check:package": "absolute-changelog check"
 	},
 	"type": "module",
 	"types": "./dist/index.d.ts",
