@@ -1,69 +1,81 @@
 {
-	"author": "Alex Kahn",
-	"bugs": {
-		"url": "https://github.com/absolutejs/hotkeys/issues"
-	},
-	"description": "Framework-agnostic keyboard shortcuts: chords, sequences, scopes and a self-describing binding registry.",
-	"devDependencies": {
-		"@absolutejs/changelog": "^0.6.0",
-		"@types/bun": "latest",
-		"typescript": "5.8.3",
-		"vue": "3.5.13"
-	},
-	"exports": {
-		".": {
-			"default": "./dist/index.js",
-			"import": "./dist/index.js",
-			"types": "./dist/index.d.ts"
-		},
-		"./vue": {
-			"default": "./dist/vue.js",
-			"import": "./dist/vue.js",
-			"types": "./dist/vue.d.ts"
-		},
-		"./package.json": "./package.json"
-	},
-	"files": [
-		"CHANGELOG.md",
-		"LICENSE",
-		"README.md",
-		"changelog.json",
-		"dist"
-	],
-	"homepage": "https://github.com/absolutejs/hotkeys",
-	"keywords": [
-		"hotkeys",
-		"keybindings",
-		"keyboard",
-		"shortcuts"
-	],
-	"license": "MIT",
-	"main": "./dist/index.js",
-	"name": "@absolutejs/hotkeys",
-	"peerDependencies": {
-		"vue": ">=3.4.0"
-	},
-	"peerDependenciesMeta": {
-		"vue": {
-			"optional": true
-		}
-	},
-	"publishConfig": {
-		"access": "public"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/absolutejs/hotkeys.git"
-	},
-	"scripts": {
-		"build": "rm -rf dist && bun build src/index.ts src/vue.ts --outdir dist --root ./src --target=browser --format=esm --splitting --external vue && tsc --emitDeclarationOnly --project tsconfig.json",
-		"release": "bun run build && bun publish",
-		"test": "bun test",
-		"typecheck": "tsc --noEmit",
-		"check:package": "absolute-changelog check",
-		"prepublishOnly": "bun run check:package"
-	},
-	"type": "module",
-	"types": "./dist/index.d.ts",
-	"version": "0.1.1"
+  "author": "Alex Kahn",
+  "bugs": {
+    "url": "https://github.com/absolutejs/hotkeys/issues"
+  },
+  "description": "Framework-agnostic keyboard shortcuts: chords, sequences, scopes and a self-describing binding registry.",
+  "devDependencies": {
+    "@absolutejs/changelog": "^0.6.0",
+    "@types/bun": "latest",
+    "typescript": "5.8.3",
+    "vue": "3.5.13"
+  },
+  "exports": {
+    ".": {
+      "default": "./dist/index.js",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./vue": {
+      "default": "./dist/vue.js",
+      "import": "./dist/vue.js",
+      "types": "./dist/vue.d.ts"
+    },
+    "./package.json": "./package.json",
+    "./manifest": {
+      "types": "./manifest.d.mts",
+      "import": "./manifest.mjs",
+      "default": "./manifest.mjs"
+    },
+    "./manifest.json": "./manifest.json"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "changelog.json",
+    "dist",
+    "manifest.json",
+    "manifest.mjs",
+    "manifest.d.mts"
+  ],
+  "homepage": "https://github.com/absolutejs/hotkeys",
+  "keywords": [
+    "hotkeys",
+    "keybindings",
+    "keyboard",
+    "shortcuts"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "name": "@absolutejs/hotkeys",
+  "peerDependencies": {
+    "vue": ">=3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/absolutejs/hotkeys.git"
+  },
+  "scripts": {
+    "build": "rm -rf dist && bun build src/index.ts src/vue.ts --outdir dist --root ./src --target=browser --format=esm --splitting --external vue && tsc --emitDeclarationOnly --project tsconfig.json",
+    "release": "bun run build && bun publish",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check:package": "absolute-changelog check",
+    "prepublishOnly": "bun run check:package"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "0.1.2",
+  "absolutejs": {
+    "manifestContract": 2
+  }
 }

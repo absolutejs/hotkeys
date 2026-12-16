@@ -1,0 +1,23 @@
+{
+  "contract": 2,
+  "identity": {
+    "name": "@absolutejs/hotkeys",
+    "category": "ui",
+    "tagline": "Bind keyboard shortcuts and multi-key sequences",
+    "description": "Framework-agnostic keyboard shortcuts: chords, sequences, scopes and a self-describing binding registry.",
+    "docsUrl": "https://github.com/absolutejs/hotkeys"
+  },
+  "discovery": {
+    "intents": ["bind keyboard shortcuts and multi-key sequences"],
+    "keywords": ["ui", "hotkeys"]
+  },
+  "integration": {
+    "mode": "code-first",
+    "description": "Import @absolutejs/hotkeys in application code. Additional entry points include ./vue."
+  },
+  "settings": {
+    "type": "object",
+    "properties": {}
+  },
+  "wiring": []
+}
